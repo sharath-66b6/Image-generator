@@ -29,7 +29,11 @@ def generate(
     pipe = load_hugging_face_model(device)
 
     # Generate image using Hugging Face pipeline
-    image = pipe(prompt).images[0]
+    image = image = pipe(
+        prompt,
+        num_inference_steps=4,   # Very low steps
+        guidance_scale=0.0       # Turbo doesn't need CFG
+    ).images[0]
     return image
     with torch.no_grad():
         if not 0 < strength <= 1:

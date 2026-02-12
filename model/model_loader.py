@@ -11,10 +11,11 @@ os.environ["HF_TOKEN"] = "iRsxaRn1psPcU4vKMZjTfySn0EVW23AoA2udBQPhUeI5NKWQ6ZukkI
 
 def load_hugging_face_model(device):
     pipe = DiffusionPipeline.from_pretrained(
-        "stablediffusionapi/v1-5-pruned-v6",
+        "stabilityai/sdxl-turbo",
         torch_dtype=torch.float32
     )
     pipe = pipe.to(device)
+    pipe.enable_attention_slicing()
     return pipe
 
 
